@@ -1,30 +1,45 @@
-#include <phonebook.hpp>
+#include "phonebook.hpp"
 
 using namespace std;
 
-void add_input()
+int PhoneBook::get_Size()
 {
-    string input;
-
+    return _size;
+}
+void PhoneBook::add_contact(Contact &contact)
+{
+    if (_size < 8)
+    {
+        contacts[_i] = contact;
+        _i++;
+        _size++;
+    }
+    else {
+        contacts[_i] = contact;
+        _i++;
+    }
+    if (_i >= 8)
+        _i = 0;
 }
 
-void add_contact(int id)
+Contact PhoneBook::get_Contact(int i)
 {
-    Contact contact;
-    string input;
-
-    
+    if (i >= _size || i < 0 )
+        return Contact();
+    return contacts[i];
 }
 void init_program()
 {
+    PhoneBook phone;
+    int i = 0;
     while(1)
     {
-        int contact_id = 0;
         string input;
         cout << "Enter a command (ADD,SEARCH,EXIT)" << endl;
         cin >> input;
-        if (input.compare("ADD") == 0)
-            add_contact(contact_id);
+        if (input == "ADD")
+            AddContact(&phone);
+            
     }
 }
 int main()

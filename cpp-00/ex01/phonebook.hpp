@@ -1,31 +1,18 @@
 #include <iostream>
+#include <string>
+#include "Contact.hpp"
+
+
+using namespace std;
+
 
 class PhoneBook{
-    public : 
+    private :  
         Contact contacts[8];
-};
-class Contact{
-    private : 
-        string firstname, lastname , nickname, phonenumber,darkest_secret;
+        int _size;
+        int _i;
     public:
-        void setFirstName(string name)
-        {
-            firstname = name;
-        }
-        void setLastName(string name)
-        {
-            lastname = name;
-        }
-        void setNickname(string name)
-        {
-            nickname = name;
-        }
-        void setPhonenumber(string number)
-        {
-            phonenumber = number;
-        }
-        void setDarkestSecret(string secret)
-        {
-            darkest_secret = secret;
-        }
-};
+        Contact get_Contact(int i);
+        void add_contact(Contact &contact);
+        int get_Size();
+};  
