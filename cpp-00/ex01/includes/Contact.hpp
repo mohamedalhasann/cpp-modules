@@ -11,17 +11,17 @@ class Contact{
     public:
         Contact();
         Contact(string firstname, string lastname, string nickname, string phonenumber, string darkestsecret);
-        Contact &operator=(Contact &obj);
+        Contact &operator=(const Contact &obj);
         ~Contact();
         void setFirstName(string name);
         void setLastName(string name);
         void setNickname(string name);
         void setPhonenumber(string number);
         void setDarkestSecret(string secret);
-        string getFirstName();
-        string getLastName();
-        string getPhoneNumber();
-        string getDarkestSecert();
-        string getNickName();
+        string getFirstName() const;
+        string getLastName() const;
+        string getPhoneNumber() const;
+        string getDarkestSecret() const;
+        string getNickName() const;
 };
 #endif

@@ -1,6 +1,25 @@
 #include <iostream>
 #include "commands.hpp"
+#include "phonebook.hpp"
+#include <iomanip> 
 using namespace std;
+
+static void printContactInfo(const Contact &contact)
+{
+    cout << "First name : " << contact.getFirstName() << endl;
+    cout << "Last name : "<< contact.getLastName() << endl;
+    cout << "NickName : " << contact.getNickName() << endl;
+    cout << "PhoneNumber : " << contact.getPhoneNumber() << endl;
+    cout << "Darkest Secret : " << contact.getDarkestSecert() << endl;
+}
+
+static string formatTableField(string value)
+{
+    if (value.length() > 10)
+        return (value.substr(0,9) + ".");
+    else
+        return value;
+}
 
 void AddCommand(PhoneBook &phone)
 {
@@ -41,8 +60,33 @@ void AddCommand(PhoneBook &phone)
     Contact thisContact = Contact(firstname,lastname,nickname,phonenumber,darkest_secret);
     phone.add_contact(thisContact);
 }
+
 void SearchCommand(PhoneBook &phone)
 {
-    
+    int userInput;
+    std::cout << "|" << std::setw(10) << "Index"
+              << "|" << std::setw(10) << "First Name"
+              << "|" << std::setw(10) << "Last Name"
+              << "|" << std::setw(10) << "Nickname"
+              << "|" << std::endl;
 
+    for (int i = 0; i < phone.get_Size(); i++) {
+        Contact thisContact = Contact(phone.get_Contact(i));
+        std::cout << "|" << std::setw(10) << i
+                  << "|" << std::setw(10) << formatTableField(thisContact.getFirstName())
+                  << "|" << std::setw(10) << formatTableField(thisContact.getLastName())
+                  << "|" << std::setw(10) << formatTableField(thisContact.getNickName())
+                  << "|" << std::endl;
+    }
+
+    cout << "Enter index of Contact" << endl;
+    cin >> userInput;
+    if (userInput < phone.get_Size() && userInput >= 0)
+        printContactInfo(phone.get_Contact(userInput));
+    else
+        cout << "Invalid Index" << endl;
+}
+void ExitCommand()
+{
+    exit(0);
 }

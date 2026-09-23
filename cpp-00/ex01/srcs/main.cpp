@@ -12,7 +12,5 @@ int main()
     {
         cout << "Enter a command (ADD,SEARCH,EXIT) :" << endl;
         cin >> input;
-        if (input == "ADD")
-            AddContact(&MyPhone);
     }
 }
