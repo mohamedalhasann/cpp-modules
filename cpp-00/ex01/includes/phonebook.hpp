@@ -2,7 +2,11 @@
 #define PHONEBOOK_HPP
 #include <iostream>
 #include <string>
+#include <iomanip> 
+#include <limits>
+#include <ctype.h>
 #include "Contact.hpp"
+#include "commands.hpp"
 
 
 using namespace std;

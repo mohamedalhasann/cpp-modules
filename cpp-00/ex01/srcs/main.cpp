@@ -1,8 +1,6 @@
-#include <iostream>
-#include <ctype.h>
+
 #include "../includes/phonebook.hpp"
-#include "../includes/commands.hpp"
-#include "../includes/Contact.hpp"
+
 using namespace std;
 static void upperString(string &str)
 {
@@ -25,8 +23,6 @@ int main()
             SearchCommand(MyPhone);
         else if (input == "EXIT")
             break;
-        else
-            cout << "Enter a VALID command !" << endl;
     }
     return (0);
 }
