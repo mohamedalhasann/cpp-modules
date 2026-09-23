@@ -3,4 +3,4 @@
 using namespace std;
 
 void AddCommand(PhoneBook &phone);
-void SearchContact(PhoneBook &phone);
+void SearchCommand(PhoneBook &phone);

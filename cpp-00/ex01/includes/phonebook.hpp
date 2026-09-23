@@ -1,3 +1,5 @@
+#ifndef PHONEBOOK_HPP
+#define PHONEBOOK_HPP
 #include <iostream>
 #include <string>
 #include "Contact.hpp"
@@ -12,7 +14,9 @@ class PhoneBook{
         int _size;
         int _i;
     public:
-        Contact get_Contact(int i);
-        void add_contact(Contact &contact);
-        int get_Size();
+        PhoneBook();
+        Contact get_Contact(int i) const;
+        void add_contact(const Contact &contact);
+        int get_Size() const;
 };  
+#endif

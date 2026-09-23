@@ -1,7 +1,9 @@
 #include <iostream>
-#include "commands.hpp"
-#include "phonebook.hpp"
+#include "../includes/commands.hpp"
+#include "../includes/phonebook.hpp"
 #include <iomanip> 
+#include <limits>
+
 using namespace std;
 
 static void printContactInfo(const Contact &contact)
@@ -10,7 +12,7 @@ static void printContactInfo(const Contact &contact)
     cout << "Last name : "<< contact.getLastName() << endl;
     cout << "NickName : " << contact.getNickName() << endl;
     cout << "PhoneNumber : " << contact.getPhoneNumber() << endl;
-    cout << "Darkest Secret : " << contact.getDarkestSecert() << endl;
+    cout << "Darkest Secret : " << contact.getDarkestSecret() << endl;
 }
 
 static string formatTableField(string value)
@@ -85,8 +87,4 @@ void SearchCommand(PhoneBook &phone)
         printContactInfo(phone.get_Contact(userInput));
     else
         cout << "Invalid Index" << endl;
-}
-void ExitCommand()
-{
-    exit(0);
 }

@@ -1,4 +1,4 @@
-#include "Contact.hpp"
+#include "../includes/Contact.hpp"
 #include <iostream>
 
 using namespace std;
@@ -67,4 +67,7 @@ Contact &Contact::operator=(const Contact &obj)
         _phonenumber = obj._phonenumber;
     }
     return *this;
+}
+Contact::~Contact()
+{
 }
