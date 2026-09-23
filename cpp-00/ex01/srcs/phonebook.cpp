@@ -1,4 +1,5 @@
 #include "phonebook.hpp"
+#include "commands.hpp"
 
 using namespace std;
 
@@ -12,7 +13,7 @@ void PhoneBook::add_contact(Contact &contact)
     {
         contacts[_i] = contact;
         _i++;
-        _size++;
+        _size++;    
     }
     else {
         contacts[_i] = contact;
@@ -26,7 +27,7 @@ Contact PhoneBook::get_Contact(int i)
 {
     if (i >= _size || i < 0 )
         return Contact();
-    return contacts[i];
+    return contacts[i];     
 }
 void init_program()
 {
@@ -38,7 +39,7 @@ void init_program()
         cout << "Enter a command (ADD,SEARCH,EXIT)" << endl;
         cin >> input;
         if (input == "ADD")
-            AddContact(&phone);
+            AddCommand(phone);
             
     }
 }

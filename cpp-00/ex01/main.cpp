@@ -1,7 +1,7 @@
 #include <iostream>
-#include "phonebook.hpp"
-#include "commands.hpp"
-#include "Contact.hpp"
+#include "../includes/phonebook.hpp"
+#include "../includes/commands.hpp"
+#include "../includes/Contact.hpp"
 using namespace std;
 
 int main()

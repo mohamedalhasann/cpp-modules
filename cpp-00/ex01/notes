@@ -1,0 +1,18 @@
+ex01:
+i have to implement two classes
+1.phonebook:
+
+task:
+if the user tries to add a 9th contact
+ill replace the oldest one by the new one 
+solution:
+i implemented the add function that also handles the 9th contact issue
+
+
+at first , i create 2 files, phonebook.cpp and phonebook.hpp. i added the constructers and the function headers in the hpp file, and i added the implementation in the cpp file
+
+the user is prompted to enter one of three commands
+1.ADD 2.SEARCH 3.EXIT
+
+ADD command
+all fields cant have empty fields
