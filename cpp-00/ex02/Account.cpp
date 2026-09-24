@@ -26,21 +26,10 @@ int Account::getTotalAmount(void)
 {
     return (_totalAmount);
 }
-void Account::_displayTimestamp(void)
-{
-    struct tm *date;
-    time_t ft_time  = time(NULL);
-
-    date = localtime(&ft_time);
-    std::cout << "["<< std::setfill('0') << std::setw(4) << (date->tm_year + 1900) 
-        << std::setfill('0') << std::setw(2) << (date->tm_mon + 1)<< std::setfill('0') << std::setw(2) 
-        << date->tm_mday<< "_"<< std::setfill('0') << std::setw(2) << date->tm_hour<< std::setfill('0') << std::setw(2) 
-        << date->tm_min<< std::setfill('0') << std::setw(2) << date->tm_sec<< "] ";
-}
 void Account::displayAccountsInfos(void)
 {
     _displayTimestamp();
-    cout << " accounts:" << _nbAccounts << ";total:" << _totalAmount << ";deposits:" << _totalNbDeposits << ";withdrawls:" << _totalNbWithdrawals << endl;
+    cout << "accounts:" << _nbAccounts << ";total:" << _totalAmount << ";deposits:" << _totalNbDeposits << ";withdrawals:" << _totalNbWithdrawals << endl;
 }
 Account::Account( int initial_deposit )
 {
@@ -58,13 +47,57 @@ Account::~Account( void )
 	_displayTimestamp();
 	std::cout<< "index:" << _accountIndex << ";amount:" << _amount << ";closed" << std::endl;
 }
-bool Account::makeWithdrawal()
+bool Account::makeWithdrawal(int withdrawal)
 {
-    
+
+    _displayTimestamp();
+    if (withdrawal <= _amount)
+    {
+        cout << "index:" << _accountIndex << ";p_amount:" << _amount << ";withdrawal:" <<withdrawal << ";amount:" << 
+        _amount-withdrawal << ";nb_withdrawals:" << _nbWithdrawals + 1 << endl;
+        _amount -= withdrawal;
+    }
+    else
+    {
+        cout << "index:" << _accountIndex << ";p_amount:" << _amount << ";withdrawal:refused" << endl;
+        return 0;
+    }
+    _totalAmount -= withdrawal;
+    _nbWithdrawals++;
+    _totalNbWithdrawals++;
+    return 1;
 }
-
-
-int main()
+void Account::_displayTimestamp(void)
 {
+    struct tm *date;
+    time_t ft_time  = time(NULL);
 
+    date = localtime(&ft_time);
+    std::cout << "["<< std::setfill('0') << std::setw(4) << (date->tm_year + 1900) 
+        << std::setfill('0') << std::setw(2) << (date->tm_mon + 1)<< std::setfill('0') << std::setw(2) 
+        << date->tm_mday<< "_"<< std::setfill('0') << std::setw(2) << date->tm_hour<< std::setfill('0') << std::setw(2) 
+        << date->tm_min<< std::setfill('0') << std::setw(2) << date->tm_sec<< "] ";
+}
+void	Account::makeDeposit( int deposit )
+{
+    _displayTimestamp();
+    cout << "index:" << _accountIndex << ";p_amount:" << _amount 
+    << ";deposit:" << deposit << 
+    ";amount:"  << _amount + deposit 
+    << ";nb_deposits:" << _nbDeposits + 1 << endl;
+    _amount += deposit;
+    _totalAmount += deposit;
+    _nbDeposits++;
+    _totalNbDeposits++;
+}
+int		Account::checkAmount( void ) const
+{
+    return _amount;
+}
+void	Account::displayStatus( void ) const
+{
+    _displayTimestamp();
+    cout << "index:" << _accountIndex << ";amount:" << _amount 
+    << ";deposits:" << _nbDeposits << ";withdrawals:" 
+    << _nbWithdrawals << endl;
 }
