@@ -2,14 +2,14 @@ NAME = phonebook
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = srcs/main.cpp \
-       srcs/commands.cpp \
-       srcs/Contact.cpp \
-       srcs/phonebook.cpp
-
 OBJ_DIR = objs
 
-OBJS = $(SRCS:srcs/%.cpp=$(OBJ_DIR)/%.o)
+SRCS = main.cpp \
+	commands.cpp \
+	Contact.cpp \
+	phonebook.cpp
+
+OBJS = $(SRCS:%.cpp=$(OBJ_DIR)/%.o)
 
 
 all : $(NAME)
@@ -17,14 +17,16 @@ all : $(NAME)
 $(NAME): $(OBJS)
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 	
-$(OBJ_DIR)/%.o: srcs/%.cpp
+$(OBJ_DIR)/%.o: %.cpp
 	mkdir -p $(@D)
-	$(CXX) $(CXXFLAGS) -Iincludes -c $< -o $@	
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re

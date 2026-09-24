@@ -3,8 +3,6 @@
 
 #include "Account.hpp"
 
-using namespace std;
-
 int Account::_nbAccounts = 0;
 int	Account::_totalAmount = 0;
 int	Account::_totalNbDeposits = 0;
@@ -29,7 +27,7 @@ int Account::getTotalAmount(void)
 void Account::displayAccountsInfos(void)
 {
     _displayTimestamp();
-    cout << "accounts:" << _nbAccounts << ";total:" << _totalAmount << ";deposits:" << _totalNbDeposits << ";withdrawals:" << _totalNbWithdrawals << endl;
+    std::cout << "accounts:" << _nbAccounts << ";total:" << _totalAmount << ";deposits:" << _totalNbDeposits << ";withdrawals:" << _totalNbWithdrawals << std::endl;
 }
 Account::Account( int initial_deposit )
 {
@@ -53,13 +51,13 @@ bool Account::makeWithdrawal(int withdrawal)
     _displayTimestamp();
     if (withdrawal <= _amount)
     {
-        cout << "index:" << _accountIndex << ";p_amount:" << _amount << ";withdrawal:" <<withdrawal << ";amount:" << 
-        _amount-withdrawal << ";nb_withdrawals:" << _nbWithdrawals + 1 << endl;
+        std::cout << "index:" << _accountIndex << ";p_amount:" << _amount << ";withdrawal:" <<withdrawal << ";amount:" << 
+        _amount-withdrawal << ";nb_withdrawals:" << _nbWithdrawals + 1 << std::endl;
         _amount -= withdrawal;
     }
     else
     {
-        cout << "index:" << _accountIndex << ";p_amount:" << _amount << ";withdrawal:refused" << endl;
+        std::cout << "index:" << _accountIndex << ";p_amount:" << _amount << ";withdrawal:refused" << std::endl;
         return 0;
     }
     _totalAmount -= withdrawal;
@@ -81,10 +79,10 @@ void Account::_displayTimestamp(void)
 void	Account::makeDeposit( int deposit )
 {
     _displayTimestamp();
-    cout << "index:" << _accountIndex << ";p_amount:" << _amount 
+    std::cout << "index:" << _accountIndex << ";p_amount:" << _amount 
     << ";deposit:" << deposit << 
     ";amount:"  << _amount + deposit 
-    << ";nb_deposits:" << _nbDeposits + 1 << endl;
+    << ";nb_deposits:" << _nbDeposits + 1 << std::endl;
     _amount += deposit;
     _totalAmount += deposit;
     _nbDeposits++;
@@ -97,7 +95,7 @@ int		Account::checkAmount( void ) const
 void	Account::displayStatus( void ) const
 {
     _displayTimestamp();
-    cout << "index:" << _accountIndex << ";amount:" << _amount 
+    std::cout << "index:" << _accountIndex << ";amount:" << _amount 
     << ";deposits:" << _nbDeposits << ";withdrawals:" 
-    << _nbWithdrawals << endl;
+    << _nbWithdrawals << std::endl;
 }

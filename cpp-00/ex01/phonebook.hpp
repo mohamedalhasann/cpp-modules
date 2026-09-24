@@ -6,10 +6,6 @@
 #include <limits>
 #include <ctype.h>
 #include "Contact.hpp"
-#include "commands.hpp"
-
-
-using namespace std;
 
 
 class PhoneBook{

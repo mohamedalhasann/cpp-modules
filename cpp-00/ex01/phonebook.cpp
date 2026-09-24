@@ -1,6 +1,4 @@
-#include "../includes/phonebook.hpp"
-
-using namespace std;
+#include "phonebook.hpp"
 
 int PhoneBook::get_Size() const
 {

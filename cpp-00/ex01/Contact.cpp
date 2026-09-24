@@ -1,12 +1,10 @@
-#include "../includes/phonebook.hpp"
-
-using namespace std;
+#include "phonebook.hpp"
 
 Contact::Contact()
 {
 
 }
-Contact::Contact(string firstname, string lastname, string nickname, string phonenumber, string darkestsecret)
+Contact::Contact(std::string firstname, std::string lastname, std::string nickname, std::string phonenumber, std::string darkestsecret)
 {
     Contact::_firstname = firstname;
     Contact::_lastname = lastname;
@@ -14,44 +12,44 @@ Contact::Contact(string firstname, string lastname, string nickname, string phon
     Contact::_phonenumber = phonenumber;
     Contact::_darkestSecret = darkestsecret;
 }
-void Contact::setFirstName(string name)
+void Contact::setFirstName(std::string name)
 {
     _firstname = name;
 }
-void Contact::setLastName(string name)
+void Contact::setLastName(std::string name)
 {
     _lastname = name;
 }
-void Contact::setNickname(string name)
+void Contact::setNickname(std::string name)
 {
     _nickname = name;
 }
-void Contact::setDarkestSecret(string secret)
+void Contact::setDarkestSecret(std::string secret)
 {
     _darkestSecret = secret;
 }
-void Contact::setPhonenumber(string number)
+void Contact::setPhonenumber(std::string number)
 {
     _phonenumber = number;
 }
 
-string Contact::getFirstName() const
+std::string Contact::getFirstName() const
 {
     return _firstname;
 }
-string Contact::getLastName() const
+std::string Contact::getLastName() const
 {
     return _lastname;
 }
-string Contact::getNickName() const
+std::string Contact::getNickName() const
 {
     return _nickname;
 }
-string Contact::getDarkestSecret() const
+std::string Contact::getDarkestSecret() const
 {
     return _darkestSecret;
 }
-string Contact::getPhoneNumber() const
+std::string Contact::getPhoneNumber() const
 {
     return _phonenumber;
 }

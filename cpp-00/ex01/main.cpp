@@ -1,8 +1,8 @@
 
-#include "../includes/phonebook.hpp"
+#include "phonebook.hpp"
+#include "commands.hpp"
 
-using namespace std;
-static void upperString(string &str)
+static void upperString(std::string &str)
 {
      for (int i = 0; i < (int)str.length() ; i++) {
         str[i] = std::toupper(static_cast<unsigned char>(str[i]));
@@ -10,12 +10,14 @@ static void upperString(string &str)
 }
 int main()
 {
-    string input;
+    std::string input;
     PhoneBook MyPhone = PhoneBook();
-    while (1)
+    while (std::cin)
     {
-        cout << "Enter a command (ADD,SEARCH,EXIT) :" << endl;
-        getline(cin , input);
+        
+        std::cout << "Enter a command (ADD,SEARCH,EXIT) :" << std::endl;
+        if (!std::getline(std::cin, input))
+            break;
         upperString(input);
         if (input == "ADD")
             AddCommand(MyPhone);
