@@ -1,0 +1,18 @@
+NAME = ex03
+
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+
+all: $(NAME)
+
+$(NAME): main.cpp Weapon.cpp HumanA.cpp HumanB.cpp
+	$(CXX) $(CXXFLAGS) main.cpp Weapon.cpp HumanA.cpp HumanB.cpp -o $(NAME)
+
+clean:
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
