@@ -1,8 +1,61 @@
 #include <iostream>
+#include "sed.hpp"
 
 using namespace std;
 
-int main()
+static void replace_words(string &line, const Program &sed)
 {
-    
+
+    string::size_type position = 0;
+    while ((position = line.find(sed._S1, position)) != string::npos)
+    {
+        line.erase(position, sed._S1.length());
+        line.insert(position, sed._S2);
+        position += sed._S2.length();
+    }
+}
+
+static int openFile(const Program &sed)
+{
+    string line;
+    ifstream inputFile(sed._fileName.c_str());
+    ofstream newFile((sed._fileName + ".replace").c_str());
+
+    if (!inputFile.is_open())
+    {
+        cerr << "Error : couldnt open the file" << endl;
+        return 0;
+    }
+    if (!newFile.is_open())
+    {
+        cerr << "Error : couldnt open a new file" << endl;
+        return 0;
+    }
+    while (getline(inputFile,line))
+    {
+        replace_words(line, sed);
+        newFile << line;
+        if (!inputFile.eof())
+            newFile << '\n';
+    }
+    return 1;
+}
+
+void Program::setData(string file, string s1, string s2)
+{
+    _fileName = file;
+    _S1 = s1;
+    _S2 = s2;
+}
+int main(int argc, char **argv)
+{
+    Program sed;
+    if (argc != 4)
+    {
+        cerr << "enter the filename , string1 and string2" << endl;
+        return 0;
+    }
+    sed.setData(argv[1],argv[2],argv[3]);
+    openFile(sed);
+    return 0;
 }
