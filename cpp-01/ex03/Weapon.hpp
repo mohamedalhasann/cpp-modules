@@ -1,17 +1,17 @@
 #ifndef WEAPON_HPP
 # define WEAPON_HPP
-#include <iostream>
 
-using namespace std;
+#include <iostream>
+#include <string>
 
 class Weapon
 {
     private:
-        string _type;
+        std::string _type;
     public :
-        Weapon(string type);
-        const string& getType() const;
-        void setType(string newType);
+        Weapon(std::string type);
+        const std::string& getType() const;
+        void setType(std::string newType);
 
 };
 #endif

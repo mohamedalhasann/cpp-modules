@@ -4,15 +4,13 @@
 #include <iostream>
 #include <string>
 #include <fstream>
-using namespace std;
-
 class Program
 {
     public :
-        string _fileName;
-        string _S1;
-        string _S2;
-        void setData(string file,string s1,string s2);
+        std::string _fileName;
+        std::string _S1;
+        std::string _S2;
+        void setData(std::string file,std::string s1,std::string s2);
 
 };
 #endif

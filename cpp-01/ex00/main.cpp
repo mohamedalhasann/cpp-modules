@@ -1,7 +1,5 @@
 #include "Zombie.hpp"
 
-using namespace std;
-
 int main()
 {
     Zombie DefaultZombie("Default Zombie");

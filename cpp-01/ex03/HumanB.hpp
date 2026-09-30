@@ -1,17 +1,20 @@
-#include <iostream>
-#include "Weapon.hpp"
+#ifndef HUMANB_HPP
+# define HUMANB_HPP
 
-using namespace std;
+#include <iostream>
+#include <string>
+#include "Weapon.hpp"
 
 class HumanB
 {
     private : 
         Weapon* _WeaponB;
-        string _name;
+        std::string _name;
     public : 
-        HumanB(string name);
-        HumanB(string name ,Weapon weapon);
+        HumanB(std::string name);
         void attack();
         void setWeapon(Weapon& weapon);
 
 };
+
+#endif

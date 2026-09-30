@@ -1,8 +1,8 @@
 # ifndef HARL_HPP
-#define HARL_HPP
-#include <iostream>
+# define HARL_HPP
 
-using namespace std;
+#include <iostream>
+#include <string>
 
 class Harl
 {
@@ -12,8 +12,8 @@ class Harl
         void warning();
         void error();
     public :
-        void complain(string level);
-        int getCommandLevel(string level);
+        void complain(std::string level);
+        int getCommandLevel(std::string level);
 
 };
 

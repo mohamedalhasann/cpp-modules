@@ -1,13 +1,11 @@
 #include <iostream>
 #include "sed.hpp"
 
-using namespace std;
-
-static void replace_words(string &line, const Program &sed)
+static void replace_words(std::string &line, const Program &sed)
 {
 
-    string::size_type position = 0;
-    while ((position = line.find(sed._S1, position)) != string::npos)
+    std::string::size_type position = 0;
+    while ((position = line.find(sed._S1, position)) != std::string::npos)
     {
         line.erase(position, sed._S1.length());
         line.insert(position, sed._S2);
@@ -17,21 +15,21 @@ static void replace_words(string &line, const Program &sed)
 
 static int openFile(const Program &sed)
 {
-    string line;
-    ifstream inputFile(sed._fileName.c_str());
-    ofstream newFile((sed._fileName + ".replace").c_str());
+    std::string line;
+    std::ifstream inputFile(sed._fileName.c_str());
+    std::ofstream newFile((sed._fileName + ".replace").c_str());
 
     if (!inputFile.is_open())
     {
-        cerr << "Error : couldnt open the file" << endl;
+        std::cout << "Error : couldnt open the file" << std::endl;
         return 0;
     }
     if (!newFile.is_open())
     {
-        cerr << "Error : couldnt open a new file" << endl;
+        std::cout << "Error : couldnt open a new file" << std::endl;
         return 0;
     }
-    while (getline(inputFile,line))
+    while (std::getline(inputFile,line))
     {
         replace_words(line, sed);
         newFile << line;
@@ -41,7 +39,7 @@ static int openFile(const Program &sed)
     return 1;
 }
 
-void Program::setData(string file, string s1, string s2)
+void Program::setData(std::string file, std::string s1, std::string s2)
 {
     _fileName = file;
     _S1 = s1;
@@ -52,7 +50,12 @@ int main(int argc, char **argv)
     Program sed;
     if (argc != 4)
     {
-        cerr << "enter the filename , string1 and string2" << endl;
+        std::cout << "enter the filename , string1 and string2" << std::endl;
+        return 0;
+    }
+    if (argv[2][0] == '\0')
+    {
+        std::cout << "Error : string1 cannot be empty" << std::endl;
         return 0;
     }
     sed.setData(argv[1],argv[2],argv[3]);

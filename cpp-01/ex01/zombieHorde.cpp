@@ -1,7 +1,5 @@
 #include "Zombie.hpp"
 
-using namespace std;
-
 Zombie* zombieHorde( int N, std::string name )
 {
     if (N <= 0)

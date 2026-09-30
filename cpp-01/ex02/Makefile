@@ -9,6 +9,7 @@ $(NAME): main.cpp
 	$(CXX) $(CXXFLAGS) main.cpp -o $(NAME)
 
 clean:
+	rm -f $(NAME)
 
 fclean: clean
 	rm -f $(NAME)

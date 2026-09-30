@@ -5,17 +5,15 @@
 
 #include <string>
 
-using namespace std;
-
 class Zombie
 {
     private :
-        string _Name;
+        std::string _Name;
     public :
         Zombie();
-        Zombie(string name);
+        Zombie(std::string name);
         ~Zombie();
-        void setName(string name);
+        void setName(std::string name);
         void announce(void);
 };
 

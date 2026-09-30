@@ -1,18 +1,16 @@
 #include "Harl.hpp"
 
-using namespace std;
-
 int main()
 {
     Harl harl;
 
     harl.complain("DEBUG");
-    cout << endl;
+    std::cout << std::endl;
     harl.complain("INFO");
-    cout << endl;
+    std::cout << std::endl;
     harl.complain("WARNING");
-    cout << endl;
+    std::cout << std::endl;
     harl.complain("ERROR");
-    cout << endl;
+    std::cout << std::endl;
     harl.complain("UNKNOWN");
 }

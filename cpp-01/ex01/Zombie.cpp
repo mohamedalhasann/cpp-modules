@@ -1,27 +1,25 @@
 #include "Zombie.hpp"
 
-using namespace std;
-
 Zombie::Zombie()
 {
 
 }
 
-Zombie::Zombie(string name)
+Zombie::Zombie(std::string name)
 {
     _Name = name;
 }
 
 void Zombie::announce(void)
 {
-    cout << _Name << ": BraiiiiiiinnnzzzZ... " << endl ;
+    std::cout << _Name << ": BraiiiiiiinnnzzzZ... " << std::endl ;
 }
 
 Zombie::~Zombie()
 {
-    cout << _Name << endl;
+    std::cout << _Name << std::endl;
 }
-void Zombie::setName(string name)
+void Zombie::setName(std::string name)
 {
     _Name = name;
 }

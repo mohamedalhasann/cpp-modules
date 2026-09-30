@@ -9,6 +9,7 @@ $(NAME): main.cpp Weapon.cpp HumanA.cpp HumanB.cpp
 	$(CXX) $(CXXFLAGS) main.cpp Weapon.cpp HumanA.cpp HumanB.cpp -o $(NAME)
 
 clean:
+	rm -f $(NAME)
 
 fclean: clean
 	rm -f $(NAME)

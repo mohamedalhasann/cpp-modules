@@ -1,8 +1,6 @@
 #include "Harl.hpp"
 
-using namespace std;
-
-static int isCommandValid(string cmd)
+static int isCommandValid(std::string cmd)
 {
     return (cmd == "DEBUG" || cmd == "INFO" || 
             cmd == "WARNING" || cmd == "ERROR" );
@@ -12,7 +10,7 @@ int main(int argc, char ** argv)
 {
     if (argc != 2 || !isCommandValid(argv[1]))
     {
-        cerr << "[ Probably complaining about insignificant problems ]" << endl;
+        std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
         return 0;
     }
     Harl harl;

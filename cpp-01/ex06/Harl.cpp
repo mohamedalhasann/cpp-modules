@@ -1,7 +1,5 @@
 #include "Harl.hpp"
 
-using namespace std;
-
 void Harl::debug()
 {
     std::cout << "[ DEBUG ] \n" << 
@@ -29,12 +27,12 @@ void Harl::error()
      << std::endl ;
 }
 
-void Harl::complain(string level)
+void Harl::complain(std::string level)
 {
     void (Harl::*Harl_functions[])() =
     {&Harl::debug,&Harl::info,&Harl::warning,&Harl::error};
 
-    string levels[4] = {"DEBUG", "INFO","WARNING","ERROR"};
+    std::string levels[4] = {"DEBUG", "INFO","WARNING","ERROR"};
     for (int i = 0; i < 4; i++)
     {
         if (level == levels[i])
@@ -42,9 +40,9 @@ void Harl::complain(string level)
     }
 }
 
-int Harl::getCommandLevel(string level)
+int Harl::getCommandLevel(std::string level)
 {
-    string levels[4] = {"DEBUG", "INFO","WARNING","ERROR"};
+    std::string levels[4] = {"DEBUG", "INFO","WARNING","ERROR"};
     for (int i = 0; i < 4 ; i++)
         if (level == levels[i])
             return i + 1;

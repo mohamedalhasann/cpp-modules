@@ -1,20 +1,19 @@
 #include <iostream>
-
-using namespace std;
+#include <string>
 
 int main()
 {
-    string Variable = "HI THIS IS BRAIN";
-    string *stringPTR= &Variable;
-    string &stringREF = Variable;
+    std::string Variable = "HI THIS IS BRAIN";
+    std::string *stringPTR= &Variable;
+    std::string &stringREF = Variable;
 
-    cout << &Variable << endl;
-    cout << stringPTR << endl;
-    cout << &stringREF << endl;
+    std::cout << &Variable << std::endl;
+    std::cout << stringPTR << std::endl;
+    std::cout << &stringREF << std::endl;
 
-    cout << "--------" << endl;
+    std::cout << "--------" << std::endl;
     
-    cout << Variable << endl;
-    cout << *stringPTR << endl;
-    cout << stringREF << endl;
+    std::cout << Variable << std::endl;
+    std::cout << *stringPTR << std::endl;
+    std::cout << stringREF << std::endl;
 }
