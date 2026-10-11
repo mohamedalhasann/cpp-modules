@@ -27,7 +27,7 @@ Fixed::Fixed(Fixed &other)
 }
 Fixed &Fixed::operator=(const Fixed &other)
 {
-    cout << "Copy assignment operator called" << endl;
+    cout << "Copy assignment called" << endl;
     if (this != &other)
         this->value = other.value;
     return (*this);
