@@ -8,7 +8,7 @@ using namespace std;
 
 class ClapTrap
 {
-    private : 
+    protected : 
         string _Name;
         unsigned int _hitPoints;
         unsigned int _energyPoints;
