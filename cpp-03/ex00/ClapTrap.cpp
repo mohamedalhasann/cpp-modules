@@ -43,7 +43,7 @@ void ClapTrap::beRepaired(unsigned int amount) // regains itself <amount> hitpoi
     cout << "ClapTrap " << _Name << " repaired itself with " <<  amount << " points!" << endl;
     if (_energyPoints > 0)
         _energyPoints--;
-    if (amount < UINT_MAX - _hitPoints)
+    if (amount > UINT_MAX - _hitPoints)
         _hitPoints = UINT_MAX;
     else _hitPoints +=amount;
 }

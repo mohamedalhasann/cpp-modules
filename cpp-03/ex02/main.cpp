@@ -1,15 +1,20 @@
-#include "ClapTrap.hpp"
+#include "FragTrap.hpp"
 
 int main()
 {
-	ClapTrap bob("Bob");
-	ClapTrap copy(bob);
-	ClapTrap assigned;
+    FragTrap frag("Frag");
+    frag.attack("target");
+    frag.takeDamage(25);
+    frag.beRepaired(10);
+    frag.highFivesGuys();
 
-	assigned = bob;
-	bob.attack("target");
-	bob.takeDamage(3);
-	bob.beRepaired(2);
+    FragTrap copied(frag);
+    copied.attack("another target");
+    copied.highFivesGuys();
 
-	return 0;
+    FragTrap assigned;
+    assigned = frag;
+    assigned.highFivesGuys();
+
+    return 0;
 }

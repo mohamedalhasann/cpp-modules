@@ -13,3 +13,10 @@ void ScavTrap::guardGate()
 {
     cout << "ScavTrap is now in Gatekeeper mode" << endl;
 }
+void ScavTrap::attack(const std::string& target)
+{
+     if (_hitPoints <= 0 || _energyPoints <= 0)
+        return;
+    cout << "FragTrap " << _Name << " attacks " <<  target << ", causing " << _attackDamage << " points of damage!" << endl;
+    _energyPoints--;
+}

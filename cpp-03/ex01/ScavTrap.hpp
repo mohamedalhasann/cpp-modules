@@ -2,14 +2,14 @@
 # define SCAVTRAP_HPP
 #include "ClapTrap.hpp"
 
-class ScavTrap : protected ClapTrap 
+class ScavTrap : ClapTrap 
 {
-    private :
+    public :
+        void guardGate();
         ScavTrap();
         ScavTrap(string name);
         ~ScavTrap();
-    public :
-        void guardGate();
+        void attack(const std::string& target);
     
 };
 
