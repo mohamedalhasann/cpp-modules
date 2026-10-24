@@ -1,4 +1,5 @@
 #include "FragTrap.hpp"
+#include "ScavTrap.hpp"
 
 int main()
 {
@@ -15,6 +16,13 @@ int main()
     FragTrap assigned;
     assigned = frag;
     assigned.highFivesGuys();
+
+    ScavTrap scav("Scavvy");
+    scav.attack("target");
+    scav.guardGate();
+    ScavTrap scavCopy(scav);
+    ScavTrap scavAssigned;
+    scavAssigned = scav;
 
     return 0;
 }

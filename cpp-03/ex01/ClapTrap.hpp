@@ -2,20 +2,18 @@
 # define CLAPTRAP_HPP
 #include <iostream>
 #include <climits>
-
-
-using namespace std;
+#include <string>
 
 class ClapTrap
 {
     protected : 
-        string _Name;
+        std::string _Name;
         unsigned int _hitPoints;
         unsigned int _energyPoints;
         unsigned int _attackDamage;
     public :
         ClapTrap();
-        ClapTrap(string name);
+        ClapTrap(std::string name);
         ClapTrap(const ClapTrap &other);
         ClapTrap& operator=(const ClapTrap &other);
         ~ClapTrap();

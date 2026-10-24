@@ -1,17 +1,16 @@
 #include "ClapTrap.hpp"
-using namespace std;
 
 ClapTrap::ClapTrap()
 {
-    cout << "Default Constructor Called!" << endl;
+    std::cout << "Default Constructor Called!" << std::endl;
     _Name = "Default";
     _hitPoints = 10;
     _energyPoints = 10;
     _attackDamage = 0;
 }
-ClapTrap::ClapTrap(string name)
+ClapTrap::ClapTrap(std::string name)
 {
-    cout << "Constructor Called!" << endl;
+    std::cout << "Constructor Called!" << std::endl;
     _Name = name;
     _hitPoints = 10;
     _energyPoints = 10;
@@ -23,14 +22,14 @@ void ClapTrap::attack(const std::string& target) // it causes its target to lose
 {
     if (_hitPoints <= 0 || _energyPoints <= 0)
         return;
-    cout << "ClapTrap " << _Name << " attacks " <<  target << ", causing " << _attackDamage << " points of damage!" << endl;
+    std::cout << "ClapTrap " << _Name << " attacks " <<  target << ", causing " << _attackDamage << " points of damage!" << std::endl;
     _energyPoints--;
 }
 void ClapTrap::takeDamage(unsigned int amount)
 {
     if (_hitPoints <= 0)
         return;
-    cout << "ClapTrap " << _Name << " took " <<  amount << " points of damage!" << endl;
+    std::cout << "ClapTrap " << _Name << " took " <<  amount << " points of damage!" << std::endl;
     if (amount < _hitPoints)
         _hitPoints -= amount;
     else _hitPoints = 0;
@@ -40,16 +39,16 @@ void ClapTrap::beRepaired(unsigned int amount) // regains itself <amount> hitpoi
 {
     if (_hitPoints <= 0 || _energyPoints <= 0)
         return;
-    cout << "ClapTrap " << _Name << " repaired itself with " <<  amount << " points!" << endl;
+    std::cout << "ClapTrap " << _Name << " repaired itself with " <<  amount << " points!" << std::endl;
     if (_energyPoints > 0)
         _energyPoints--;
-    if (amount < UINT_MAX - _hitPoints)
+    if (amount > UINT_MAX - _hitPoints)
         _hitPoints = UINT_MAX;
     else _hitPoints +=amount;
 }
 ClapTrap::~ClapTrap()
 {
-    cout << "Destructor called!" << endl;
+    std::cout << "Destructor called!" << std::endl;
 }
 ClapTrap::ClapTrap(const ClapTrap &other)
 {

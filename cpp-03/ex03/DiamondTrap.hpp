@@ -8,10 +8,10 @@
 class DiamondTrap : public FragTrap,public ScavTrap
 {
     private : 
-        string _Name;
+        std::string _Name;
     public : 
         DiamondTrap();
-        DiamondTrap(string name);
+        DiamondTrap(std::string name);
         DiamondTrap(const DiamondTrap& other);
         DiamondTrap& operator=(const DiamondTrap& other);
         ~DiamondTrap();

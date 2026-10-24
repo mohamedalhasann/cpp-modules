@@ -7,7 +7,9 @@ class ScavTrap : virtual public ClapTrap
     public :
         void guardGate();
         ScavTrap();
-        ScavTrap(string name);
+        ScavTrap(std::string name);
+        ScavTrap(const ScavTrap& other);
+        ScavTrap& operator=(const ScavTrap& other);
         void attack(const std::string& target);
         ~ScavTrap();
 };

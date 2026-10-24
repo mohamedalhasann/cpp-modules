@@ -1,4 +1,4 @@
-#include "ClapTrap.hpp"
+#include "ScavTrap.hpp"
 
 int main()
 {
@@ -10,6 +10,13 @@ int main()
 	bob.attack("target");
 	bob.takeDamage(3);
 	bob.beRepaired(2);
+
+	ScavTrap scav("Scavvy");
+	scav.attack("target");
+	scav.guardGate();
+	ScavTrap scavCopy(scav);
+	ScavTrap scavAssigned;
+	scavAssigned = scav;
 
 	return 0;
 }
