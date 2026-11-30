@@ -4,20 +4,20 @@ This repository contains my progress through the C++ modules. im writing down th
 
 ### cpp-00
 
-In the first module, i got used to the basics of C++, i practiced compiling with `c++`, using makefiles ,writing simple programs with input and output
-
-also started working with classes, The phonebook exercises helped me understand private and public members, constructors, destructors, getters, setters, arrays of objects, and keeping data inside the class instead of handling everything in `main`
-
-the Account exercise introduced static members and static functions. I learned how a class can keep information shared by all its objects, such as the number of accounts and the total amount. I also practiced updating object state and displaying information in a specific format.
+Learned the basics of C++, including compilation, Makefiles, input/output, and classes. The exercises introduced constructors, destructors, access modifiers, getters, setters, static members, and basic object-oriented programming.
 
 ### cpp-01
 
-This module made me think more about object lifetime and memory. i learned the difference between creating an object normally and creating one with `new`, and that objects created on the heap need to be released with `delete`. also worked with arrays allocated using `new[]`, which need `delete[]` when they are no longer needed
+Learned more about memory management, object lifetime, pointers, references, and dynamic allocation using new and delete. Also practiced file handling, streams, and member function pointers.
 
-The pointer and reference exercise helped me see that pointers store an address and can be dereferenced, while a reference is another name for an existing variable. The HumanA and HumanB exercises made the difference more practical: one keeps a reference to a weapon, while the other can work with a pointer that may or may not be set
+### cpp-02
 
-I also practiced reading from and writing to files. The replacement program uses input and output streams, checks whether files opened correctly, reads a file line by line, and writes the changed content to a new file.
+Learned about ad-hoc polymorphism, operator overloading, and the Orthodox Canonical Form. Practiced overloading operators to define how objects behave with operations such as assignment, comparison, and arithmetic.
 
-The last exercises introduced member function pointers. I learned that a function can be selected at runtime and called through an object, which is useful for choosing a response based on a string such as `DEBUG`, `INFO`, `WARNING`, or `ERROR`.
+### cpp-03
 
-these modules helped me move from writing small procedural programs to thinking in terms of objects, their data, their behavior, and how long they should live. I am still getting more comfortable with memory management and with organizing larger programs across header and source files.
+Focused on inheritance and how classes can share and extend functionality. Learned about base and derived classes, constructors and destructors in inheritance, and multiple inheritance.
+
+### cpp-04
+
+Learned about subtyping polymorphism, abstract classes, and interfaces. Worked with virtual functions to make derived classes behave differently through base class pointers, and explored deep copies, shallow copies, and pure virtual functions.
